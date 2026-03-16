@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoPulse Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Using Google Fonts for better aesthetics as recommended -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body>
+
+    <div id="app-container">
+
+        <!-- PAGE 1: Watchlist Dashboard -->
+        <div id="page-dashboard" class="page active">
+            <div class="header-area">
+                <div class="greeting">Good Morning, Trader</div>
+                <div class="user-name">Welcome back</div>
+            </div>
+
+            <div class="balance-card">
+                <div class="balance-label">Total Balance</div>
+                <div class="balance-amount">$42,400.12</div>
+                <div class="profit-badge">
+                    24h Profit +$1,240.50
+                </div>
+            </div>
+
+            <div class="section-title">
+                <span>Watchlist</span>
+                <a href="#" class="section-link" onclick="switchPage('page-insights')">View Market</a>
+            </div>
+
+            <div class="asset-list">
+                <!-- Bitcoin -->
+                <div class="asset-item">
+                    <div class="asset-info">
+                        <div class="asset-icon btc-icon">B</div>
+                        <div>
+                            <div class="asset-name">Bitcoin</div>
+                            <div class="asset-vol">Vol: $32.4B</div>
+                        </div>
+                    </div>
+                    <div class="asset-price-container">
+                        <div class="asset-price">$64,230.15</div>
+                        <div class="asset-change positive">+2.4%</div>
+                    </div>
+                </div>
+
+                <!-- Ethereum -->
+                <div class="asset-item">
+                    <div class="asset-info">
+                        <div class="asset-icon eth-icon">E</div>
+                        <div>
+                            <div class="asset-name">Ethereum</div>
+                            <div class="asset-vol">Vol: $18.1B</div>
+                        </div>
+                    </div>
+                    <div class="asset-price-container">
+                        <div class="asset-price">$3,452.88</div>
+                        <div class="asset-change positive">+1.8%</div>
+                    </div>
+                </div>
+
+                <!-- Solana -->
+                <div class="asset-item">
+                    <div class="asset-info">
+                        <div class="asset-icon sol-icon">S</div>
+                        <div>
+                            <div class="asset-name">Solana</div>
+                            <div class="asset-vol">Vol: $4.2B</div>
+                        </div>
+                    </div>
+                    <div class="asset-price-container">
+                        <div class="asset-price">$142.10</div>
+                        <div class="asset-change negative">-0.5%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- PAGE 2: Market Insights -->
+        <div id="page-insights" class="page">
+            <div class="header-area" style="border-bottom: none;">
+                <div class="user-name">Market Insights</div>
+            </div>
+
+            <div class="tabs-container">
+                <button class="tab-pill">Daily Reports</button>
+                <button class="tab-pill active">Whale Alerts</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Global Volume</div>
+                    <div class="stat-value">$84.2B</div>
+                    <div class="stat-meta" style="color: var(--accent-green);">
+                        <span class="material-icons" style="font-size:16px;">trending_up</span> +12.4%
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Market RSI</div>
+                    <div class="stat-value">62.5</div>
+                    <div class="stat-meta" style="color: var(--text-secondary);">
+                        <span class="material-icons" style="font-size:16px;">trending_flat</span> Neutral
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <span>Live Whale Alerts</span>
+            </div>
+
+            <div class="alert-list">
+                <!-- Alert 1 -->
+                <div class="alert-item buy">
+                    <div class="alert-header">
+                        <div class="alert-title">BTC Whale Buy</div>
+                        <div class="alert-time">2 minutes ago</div>
+                    </div>
+                    <div class="alert-amount">+$12.4M</div>
+                    <div class="alert-desc">1,240 BTC moved from Unknown Wallet to Binance.</div>
+                </div>
+
+                <!-- Alert 2 -->
+                <div class="alert-item sell">
+                    <div class="alert-header">
+                        <div class="alert-title">ETH Whale Sell</div>
+                        <div class="alert-time">15 minutes ago</div>
+                    </div>
+                    <div class="alert-amount">-$4.8M</div>
+                    <div class="alert-desc">2,500 ETH moved from Coinbase to Unknown Wallet.</div>
+                </div>
+
+                <!-- Alert 3 -->
+                <div class="alert-item buy">
+                    <div class="alert-header">
+                        <div class="alert-title">SOL Whale Buy</div>
+                        <div class="alert-time">42 minutes ago</div>
+                    </div>
+                    <div class="alert-amount">+$2.1M</div>
+                    <div class="alert-desc">15,000 SOL moved from Unknown Wallet to Solflare Stake.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: Wallet -->
+        <div id="page-wallet" class="page">
+            <div class="header-area">
+                <div class="user-name">Your Wallet</div>
+            </div>
+
+            <div class="balance-card">
+                <div class="balance-label">Total Balance</div>
+                <div class="balance-amount">$42,580.12</div>
+                <div class="profit-badge">
+                    24h Profit +$1,240.50
+                </div>
+
+                <div style="display: flex; gap: 12px; margin-top: 24px;">
+                    <button class="wallet-btn deposit-btn">
+                        <span class="material-icons">arrow_downward</span> Deposit
+                    </button>
+                    <button class="wallet-btn withdraw-btn">
+                        <span class="material-icons">arrow_upward</span> Withdraw
+                    </button>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <span>Your Assets</span>
+            </div>
+
+            <div class="asset-list">
+                <!-- Bitcoin -->
+                <div class="asset-item">
+                    <div class="asset-info">
+                        <div class="asset-icon btc-icon">B</div>
+                        <div>
+                            <div class="asset-name">Bitcoin</div>
+                            <div class="asset-vol">0.452 BTC</div>
+                        </div>
+                    </div>
+                    <div class="asset-price-container">
+                        <div class="asset-price">$29,031.42</div>
+                    </div>
+                </div>
+
+                <!-- Ethereum -->
+                <div class="asset-item">
+                    <div class="asset-info">
+                        <div class="asset-icon eth-icon">E</div>
+                        <div>
+                            <div class="asset-name">Ethereum</div>
+                            <div class="asset-vol">2.8 ETH</div>
+                        </div>
+                    </div>
+                    <div class="asset-price-container">
+                        <div class="asset-price">$9,668.06</div>
+                    </div>
+                </div>
+
+                <!-- Solana -->
+                <div class="asset-item">
+                    <div class="asset-info">
+                        <div class="asset-icon sol-icon">S</div>
+                        <div>
+                            <div class="asset-name">Solana</div>
+                            <div class="asset-vol">125.5 SOL</div>
+                        </div>
+                    </div>
+                    <div class="asset-price-container">
+                        <div class="asset-price">$17,833.55</div>
+                    </div>
+                </div>
+                <!-- Tether -->
+                <div class="asset-item">
+                    <div class="asset-info">
+                        <div class="asset-icon" style="background: #26a17b; color: white;">T</div>
+                        <div>
+                            <div class="asset-name">Tether</div>
+                            <div class="asset-vol">10,000 USDT</div>
+                        </div>
+                    </div>
+                    <div class="asset-price-container">
+                        <div class="asset-price">$10,000.00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- PAGE 4: Profile -->
+        <div id="page-profile" class="page">
+            <div class="header-area">
+                <div class="user-name">Profile & Settings</div>
+            </div>
+
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <span class="material-icons" style="font-size: 40px; color: var(--text-secondary);">person</span>
+                </div>
+                <div class="profile-info">
+                    <div class="profile-name">Alex Trader</div>
+                    <div class="profile-email">alex@cryptopulse.io</div>
+                </div>
+                <div class="profile-tier">Pro</div>
+            </div>
+
+            <div class="settings-list">
+                <div class="section-title" style="margin-top: 24px;"><span>Preferences</span></div>
+
+                <div class="setting-item">
+                    <div class="setting-icon"><span class="material-icons">notifications</span></div>
+                    <div class="setting-text">Push Notifications</div>
+                    <div class="setting-toggle active"></div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-icon"><span class="material-icons">dark_mode</span></div>
+                    <div class="setting-text">Dark Mode</div>
+                    <div class="setting-toggle active"></div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-icon"><span class="material-icons">language</span></div>
+                    <div class="setting-text">Language</div>
+                    <div class="setting-value">English</div>
+                </div>
+
+                <div class="section-title" style="margin-top: 32px;"><span>Security</span></div>
+
+                <div class="setting-item">
+                    <div class="setting-icon"><span class="material-icons">security</span></div>
+                    <div class="setting-text">Two-Factor Authentication</div>
+                    <div class="setting-value">Enabled</div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-icon"><span class="material-icons">history</span></div>
+                    <div class="setting-text">Login History</div>
+                    <span class="material-icons" style="color: var(--text-secondary);">chevron_right</span>
+                </div>
+
+                <div class="setting-item logout" style="margin-top: 24px;">
+                    <div class="setting-icon"><span class="material-icons">logout</span></div>
+                    <div class="setting-text" style="color: var(--accent-red);">Log Out</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <button class="nav-item active" onclick="switchPage('page-dashboard')" id="nav-dash">
+                <span class="material-icons nav-icon">dashboard</span>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" onclick="switchPage('page-insights')" id="nav-markets">
+                <span class="material-icons nav-icon">pie_chart</span>
+                <span>Markets</span>
+            </button>
+            <button class="nav-item" onclick="switchPage('page-wallet')" id="nav-wallet">
+                <span class="material-icons nav-icon">account_balance_wallet</span>
+                <span>Wallet</span>
+            </button>
+            <button class="nav-item" onclick="switchPage('page-profile')" id="nav-profile">
+                <span class="material-icons nav-icon">settings</span>
+                <span>Profile</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
